@@ -79,15 +79,17 @@ style="""<style id="teacher-requests-compact-table">
  .applications-table th,.applications-table td{padding:9px 5px;font-size:.77rem;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
  .applications-table th:nth-child(1),.applications-table td:nth-child(1){width:34px}
  .applications-table th:nth-child(2),.applications-table td:nth-child(2){width:14%}
- .applications-table th:nth-child(3),.applications-table td:nth-child(3){width:20%}
- .applications-table th:nth-child(4),.applications-table td:nth-child(4){width:9%}
- .applications-table th:nth-child(5),.applications-table td:nth-child(5){width:9%}
- .applications-table th:nth-child(6),.applications-table td:nth-child(6){width:11%}
+ .applications-table th:nth-child(3),.applications-table td:nth-child(3){width:16%}
+ .applications-table th:nth-child(4),.applications-table td:nth-child(4){width:8%}
+ .applications-table th:nth-child(5),.applications-table td:nth-child(5){width:8%}
+ .applications-table th:nth-child(6),.applications-table td:nth-child(6){width:9%}
  .applications-table th:nth-child(7),.applications-table td:nth-child(7){width:14%}
  .applications-table th:nth-child(8),.applications-table td:nth-child(8){width:8%}
- .applications-table th:nth-child(9),.applications-table td:nth-child(9){display:none}
- .applications-table th:nth-child(10),.applications-table td:nth-child(10){width:61px;white-space:nowrap;text-align:center;position:sticky;left:0;background:#fff;z-index:2}
- .applications-table th:nth-child(10){background:#f3f8f7;z-index:3}
+ .applications-table th:nth-last-child(3),.applications-table td:nth-last-child(3){width:12%}
+ .applications-table td:nth-last-child(3) select{max-width:100%;font:inherit}
+ .applications-table th:nth-last-child(2),.applications-table td:nth-last-child(2){display:none}
+ .applications-table th:last-child,.applications-table td:last-child{width:61px;white-space:nowrap;text-align:center;position:sticky;left:0;background:#fff;z-index:2}
+ .applications-table th:last-child{background:#f3f8f7;z-index:3}
  .applications-table .row-btn{padding:6px 8px}
 }
 @media(max-width:800px){
