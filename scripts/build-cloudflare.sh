@@ -121,8 +121,11 @@ test -s dist/admin/admin.js
 node --check dist/admin/admin.js
 grep -Fq 'id="exportSelectedTeacherPages"' dist/admin/index.html
 grep -Fq 'function renderTeacherPage(' dist/admin/admin.js
-grep -Fq 'teacher-letterhead-v2' dist/admin/index.html
+grep -Fq 'teacher-letterhead-v3' dist/admin/index.html
 grep -Fq 'association-letterhead.jpg' dist/admin/admin.js
 grep -Fq 'Doran-Bold.ttf' dist/admin/admin.js
 grep -Fq 'Alyamama-Regular.ttf' dist/admin/admin.js
+for asset in association-letterhead.jpg Doran-Bold.ttf Alyamama-Regular.ttf Alyamama-Bold.ttf; do
+  test -s "dist/assets/teacher-report/$asset"
+done
 echo "Teacher requests website ready in dist/"
