@@ -118,4 +118,7 @@ touch dist/.nojekyll
 test -s dist/index.html
 test -s dist/admin/index.html
 test -s dist/admin/admin.js
+node --check dist/admin/admin.js
+grep -Fq 'id="exportSelectedTeacherPages"' dist/admin/index.html
+grep -Fq 'function renderTeacherPage(' dist/admin/admin.js
 echo "Teacher requests website ready in dist/"
