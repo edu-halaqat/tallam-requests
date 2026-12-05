@@ -1,7 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
-rm -rf dist .teacher-requests-source
-git clone --depth 1 https://github.com/edu-halaqat/edu-halaqat.github.io.git .teacher-requests-source
+# Resolve one verified upstream snapshot, never the floating main branch.
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+revision="$(<upstream-tallam.lock)"
+if [[ ! "$revision" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "upstream-tallam.lock must contain one full Git commit SHA" >&2
+  exit 1
+fi
+rm -rf .teacher-requests-source
+git init -q .teacher-requests-source
+git -C .teacher-requests-source fetch --quiet --depth 1 https://github.com/edu-halaqat/edu-halaqat.github.io.git "$revision"
+git -C .teacher-requests-source checkout --quiet --detach FETCH_HEAD
+test "$(git -C .teacher-requests-source rev-parse HEAD)" = "$revision"
+test -s .teacher-requests-source/tallam/index.html
+rm -rf dist
 mkdir -p dist
 cp -a .teacher-requests-source/tallam/. dist/
 python3 - <<'PY'

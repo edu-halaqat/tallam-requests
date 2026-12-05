@@ -17,15 +17,28 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Checkout portal build configuration
+        uses: actions/checkout@v4
+        with:
+          path: portal-config
+          persist-credentials: false
+      - name: Load verified upstream revision
+        id: upstream
+        shell: bash
+        run: |
+          revision="$(<portal-config/upstream-tallam.lock)"
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
       - name: Checkout source (read only)
         uses: actions/checkout@v4
         with:
           repository: edu-halaqat/edu-halaqat.github.io
-          ref: main
+          ref: ${{ steps.upstream.outputs.revision }}
           path: source
           persist-credentials: false
       - name: Prepare isolated portal
         run: |
+          test -s source/tallam/index.html
           mkdir -p site
           cp -a source/tallam/. site/
           python3 - <<'PY'
