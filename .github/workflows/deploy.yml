@@ -49,6 +49,9 @@ jobs:
           p.write_text(s,encoding='utf-8')
           PY
           touch site/.nojekyll
+          revision="$(<portal-config/upstream-tallam.lock)"
+          printf '{"format":1,"channel":"github-pages","portal_revision":"%s","upstream_revision":"%s"}\n' \
+            "$GITHUB_SHA" "$revision" > site/portal-release.json
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
@@ -57,6 +60,9 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
+          name: github-pages-${{ github.run_attempt }}
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

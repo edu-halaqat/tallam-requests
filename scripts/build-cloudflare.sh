@@ -141,4 +141,12 @@ grep -Fq 'Alyamama-Regular.ttf' dist/admin/admin.js
 for asset in association-letterhead.jpg Doran-Bold.ttf Alyamama-Regular.ttf Alyamama-Bold.ttf; do
   test -s "dist/assets/teacher-report/$asset"
 done
+# Record only public revision hashes so the live Cloudflare build can be verified.
+config_revision="${CF_PAGES_COMMIT_SHA:-$(git rev-parse HEAD)}"
+if [[ ! "$config_revision" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "Invalid portal build revision" >&2
+  exit 1
+fi
+printf '{"format":1,"channel":"cloudflare-pages","portal_revision":"%s","upstream_revision":"%s"}\n' \
+  "$config_revision" "$revision" > dist/portal-release.json
 echo "Teacher requests website ready in dist/"
